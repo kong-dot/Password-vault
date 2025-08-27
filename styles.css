@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: url('../assets/background.png') no-repeat center center/cover;
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-container, .dashboard-container {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 30px 40px;
+  border-radius: 10px;
+  width: 360px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.7);
+}
+
+h2, h1 {
+  margin-bottom: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px 10px;
+  margin-bottom: 18px;
+  border: none;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  font-size: 14px;
+}
+
+input::placeholder, select {
+  color: #ddd;
+}
+
+button {
+  width: 100%;
+  background: #ccc;
+  color: #fff;
+  border: none;
+  padding: 12px 0;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+  opacity: 1;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+.link {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.link a {
+  color: #0a47f9;
+  text-decoration: none;
+}
+
+.link a:hover {
+  text-decoration: underline;
+}
+
+/* Dashboard table styling */
+.dashboard-container {
+  width: 720px;
+  padding: 30px;
+  text-align: left;
+}
+
+.dashboard-container h1 {
+  margin-bottom: 8px;
+}
+
+.dashboard-container .subtitle {
+  background: #ddd;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  color: #222;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #555;
+  color: white;
+  font-size: 14px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+thead tr {
+  background: #ddd;
+  color: #222;
+  font-weight: 700;
+}
+
+thead th, tbody td {
+  padding: 10px 14px;
+  border-right: 1px solid #999;
+  text-align: left;
+}
+
+thead th:last-child, tbody td:last-child {
+  border-right: none;
+}
+
+tbody tr {
+  background: #a9757d;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Icon buttons */
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.icon-btn svg {
+  fill: #222;
+  width: 18px;
+  height: 18px;
+}
+
+.icon-btn:hover svg {
+  fill: #0a47f9;
+}
+
+/* Floating add button */
+.add-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ccc;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 30px;
+  line-height: 0;
+  cursor: pointer;
+  color: #000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.add-button:hover {
+  background: #0a47f9;
+  color: white;
+}

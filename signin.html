@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sign In</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0; padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #2e2e2e;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .container {
+    background: #3a3a3a;
+    padding: 2rem 3rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(233, 84, 84, 0.5);
+    width: 350px;
+    text-align: center;
+  }
+  h1 {
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    color: #e95454;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+  label {
+    text-align: left;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+    color: white;
+  }
+  input[type="text"],
+  input[type="password"] {
+    padding: 0.6rem 1rem;
+    margin-bottom: 1.2rem;
+    border-radius: 25px;
+    border: 2px solid #e95454;
+    background: #2e2e2e;
+    color: white;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+  }
+  input[type="text"]:focus,
+  input[type="password"]:focus {
+    border-color: #ff6b6b;
+    outline: none;
+  }
+  button {
+    background-color: #e95454;
+    border: none;
+    color: white;
+    padding: 0.8rem 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 0.5rem;
+  }
+  button:hover {
+    background-color: #ff6b6b;
+  }
+  .error {
+    color: #ff6b6b;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+  .signup-link {
+    margin-top: 1.5rem;
+    display: block;
+    color: #e95454;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .signup-link:hover {
+    color: #ff6b6b;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Sign In</h1>
+
+  <div id="error" class="error"></div>
+
+  <form id="signinForm" autocomplete="off">
+    <label for="username">Username</label>
+    <input type="text" id="username" required autocomplete="off" />
+
+    <label for="password">Password</label>
+    <input type="password" id="password" required autocomplete="off" />
+
+    <button type="submit">Sign In</button>
+  </form>
+
+  <a href="signup.html" class="signup-link">Don't have an account? Sign Up</a>
+</div>
+
+<script>
+  const signinForm = document.getElementById("signinForm");
+
+  signinForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    const users = JSON.parse(localStorage.getItem("users") || "[]");
+    const user = users.find(u => u.username === username && u.password === password);
+
+    if (user) {
+      localStorage.setItem("loggedInUser", username);
+      window.location.href = "dashboard.html";
+    } else {
+      alert("Invalid username or password.");
+    }
+  });
+</script>
+
+
+</body>
+</html>

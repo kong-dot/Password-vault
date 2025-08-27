@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Password Vault</title>
+  <style>
+    body { 
+      font-family:'Segoe UI',sans-serif;
+      background:#2e2e2e; color:white;
+      margin:0; 
+      padding:20px; 
+      position:relative; 
+    }
+    h1{ 
+      color:#e95454; 
+      margin:0; 
+    }
+    h2{ 
+      margin-top:8px; 
+      color:#e95454; 
+    }
+    .logout-btn { 
+      position:absolute; top:20px; 
+      right:20px; 
+      border:2px solid #e95454; color:#e95454; 
+      border-radius:20px; 
+      padding:6px 12px; 
+      cursor:pointer; 
+      font-weight:600; 
+      background:none; 
+      transition: .3s; 
+    }
+    .logout-btn:hover { 
+      background:#e95454; 
+      color:#2e2e2e; 
+    }
+    table { 
+      width:100%; 
+      border-collapse:collapse; 
+      margin-top:20px; 
+    }
+    th, td { 
+      padding:10px; 
+      text-align:left; 
+      border-bottom:1px solid #555; 
+    }
+    th { 
+      background:#e95454; 
+      color:white; 
+    }
+    tr:nth-child(even){ 
+      background:#3a3a3a; 
+    }
+    .icon-btn { background:none; 
+      border:none; 
+      color:#e95454; 
+      cursor:pointer; 
+      margin-right:8px; 
+      font-size:14px; 
+    }
+    .icon-btn:hover { 
+      color:#ff6b6b; 
+    }
+    .add-btn { 
+      margin-top:20px; 
+      padding:10px 20px; 
+      background:#e95454; 
+      color:white; 
+      border:none; 
+      border-radius:4px; 
+      cursor:pointer; 
+      font-weight:600; 
+    }
+    .add-btn:hover { 
+      background:#ff6b6b; 
+    }
+  </style>
+</head>
+<body onload="loadDashboard()">
+  <h1>Password Vault</h1>
+  <h2 id="welcomeMsg"></h2>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+  <table>
+    <thead>
+      <tr><th>S.No</th><th>Source</th><th>Name</th><th>Password</th><th>Actions</th></tr>
+    </thead>
+    <tbody id="vaultBody"></tbody>
+  </table>
+  <button class="add-btn" onclick="location.href='newdetail.html'">+ Add New Detail</button>
+
+  <script>
+    function logout() {
+      localStorage.removeItem('loggedInUser');
+      window.location.href = 'signin.html';
+    }
+
+    function loadDashboard() {
+      const user = localStorage.getItem('loggedInUser');
+      if (!user) return window.location.href = 'signin.html';
+      document.getElementById('welcomeMsg').textContent = `Welcome, ${user}!`;
+
+      const key = `details:${user}`;
+      const details = JSON.parse(localStorage.getItem(key) || '[]');
+      console.log('[Dashboard] Loaded details:', details);
+
+      const tbody = document.getElementById('vaultBody');
+      tbody.innerHTML = details.length === 0
+        ? `<tr><td colspan="5" style="text-align:center;">No entries found.</td></tr>`
+        : details.map((e, i) => `
+            <tr>
+              <td>${i+1}</td>
+              <td>${e.source}</td>
+              <td>${e.name}</td>
+              <td>${e.password}</td>
+              <td>
+                <button class="icon-btn" onclick="editEntry(${i})">Edit</button>
+                <button class="icon-btn" onclick="deleteEntry(${i})">Delete</button>
+              </td>
+            </tr>`).join('');
+    }
+
+    function editEntry(idx) {
+      const user = localStorage.getItem('loggedInUser');
+      const key = `details:${user}`;
+      const arr = JSON.parse(localStorage.getItem(key) || '[]');
+      console.log('[Edit] Before Edit', arr);
+      localStorage.setItem('editIndex', idx);
+      window.location.href = 'edit.html';
+    }
+
+    function deleteEntry(idx) {
+      if (!confirm('Delete this entry?')) return;
+      const user = localStorage.getItem('loggedInUser');
+      const key = `details:${user}`;
+      const arr = JSON.parse(localStorage.getItem(key) || '[]');
+      arr.splice(idx, 1);
+      localStorage.setItem(key, JSON.stringify(arr));
+      console.log('[Delete] Updated details', arr);
+      loadDashboard();
+    }
+  </script>
+</body>
+</html>

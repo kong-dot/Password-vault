@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Detail</title>
+  <style>
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #2e2e2e;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #3a3a3a;
+      padding: 2rem 3rem;
+      border-radius: 8px;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(233, 84, 84, 0.5);
+    }
+    h1 {
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      color: #e95454;
+    }
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      margin-bottom: 1.2rem;
+      border-radius: 25px;
+      border: 2px solid #e95454;
+      background: #2e2e2e;
+      color: white;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus {
+      border-color: #ff6b6b;
+      outline: none;
+    }
+    button {
+      background-color: #e95454;
+      border: none;
+      color: white;
+      padding: 0.8rem 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #ff6b6b;
+    }
+    .btn-back {
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      color: #e95454;
+      background: none;
+      border: none;
+      font-weight: 600;
+      text-decoration: underline;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .btn-back:hover {
+      color: #ff6b6b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <button class="btn-back" onclick="goBack()">← Back</button>
+    <h1>Edit Detail</h1>
+    <form id="editForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required />
+
+      <label for="source">Source</label>
+      <select id="source" required>
+        <option value="">Select Source</option>
+        <option>Instagram</option>
+        <option>Facebook</option>
+        <option>Twitter</option>
+        <option>WhatsApp</option>
+        <option>Other</option>
+      </select>
+
+      <div id="otherSourceContainer" style="display:none;">
+        <label for="otherSource">Specify Other Source</label>
+        <input type="text" id="otherSource" />
+      </div>
+
+      <button type="submit">Save Changes</button>
+    </form>
+  </div>
+
+  <script>
+    function goBack() {
+      window.location.href = 'dashboard.html';
+    }
+
+    const currentUser = localStorage.getItem('loggedInUser');
+    if (!currentUser) {
+      alert('Please sign in first.');
+      goBack();
+    }
+
+    const key = `details:${currentUser}`;
+    const entries = JSON.parse(localStorage.getItem(key) || '[]');
+    const idx = parseInt(localStorage.getItem('editIndex'), 10);
+
+    if (isNaN(idx) || idx < 0 || idx >= entries.length) {
+      alert('Invalid entry index.');
+      goBack();
+    }
+
+    const detail = entries[idx];
+    const form = document.getElementById('editForm');
+    const sourceSelect = document.getElementById('source');
+    const otherContainer = document.getElementById('otherSourceContainer');
+    const otherInput = document.getElementById('otherSource');
+
+    sourceSelect.addEventListener('change', () => {
+      otherContainer.style.display = sourceSelect.value === 'Other' ? 'block' : 'none';
+      if (sourceSelect.value !== 'Other') otherInput.value = '';
+    });
+
+    form.name.value = detail.name;
+    form.password.value = detail.password;
+    const isOther = !['Instagram','Facebook','Twitter','WhatsApp'].includes(detail.source);
+    sourceSelect.value = isOther ? 'Other' : detail.source;
+    if (isOther) {
+      otherInput.value = detail.source;
+      otherContainer.style.display = 'block';
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = this.name.value.trim();
+      const password = this.password.value.trim();
+      const source = sourceSelect.value === 'Other' ? otherInput.value.trim() : sourceSelect.value;
+      if (!source || !password) {
+        alert('Please fill in all fields.');
+        return;
+      }
+
+      entries[idx] = { name, password, source };
+      localStorage.setItem(key, JSON.stringify(entries));
+
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>

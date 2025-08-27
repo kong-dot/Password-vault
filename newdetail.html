@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add New Detail</title>
+  <style>
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #2e2e2e;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #3a3a3a;
+      padding: 2rem 3rem;
+      border-radius: 8px;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(233, 84, 84, 0.5);
+    }
+    h1 {
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+      color: #e95454;
+    }
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      margin-bottom: 1.2rem;
+      border-radius: 25px;
+      border: 2px solid #e95454;
+      background: #2e2e2e;
+      color: white;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus {
+      border-color: #ff6b6b;
+      outline: none;
+    }
+    button {
+      background-color: #e95454;
+      border: none;
+      color: white;
+      padding: 0.8rem 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #ff6b6b;
+    }
+    .btn-back {
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      color: #e95454;
+      background: none;
+      border: none;
+      font-weight: 600;
+      text-decoration: underline;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .btn-back:hover {
+      color: #ff6b6b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <button class="btn-back" onclick="goBack()">← Back</button>
+    <h1>Add New Detail</h1>
+    <form id="newDetailForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required />
+
+      <label for="source">Source</label>
+      <select id="source" required>
+        <option value="">Select Source</option>
+        <option>Instagram</option>
+        <option>Facebook</option>
+        <option>Twitter</option>
+        <option>WhatsApp</option>
+        <option>Other</option>
+      </select>
+
+      <div id="otherSourceContainer" style="display:none;">
+        <label for="otherSource">Specify Other Source</label>
+        <input type="text" id="otherSource" placeholder="Enter custom source" />
+      </div>
+
+      <button type="submit">Add Detail</button>
+    </form>
+  </div>
+
+  <script>
+    function goBack() {
+      window.location.href = 'dashboard.html';
+    }
+
+    const currentUser = localStorage.getItem('loggedInUser');
+    if (!currentUser) {
+      alert('Please sign in first.');
+      goBack();
+    }
+
+    const key = `details:${currentUser}`;
+    const form = document.getElementById('newDetailForm');
+    const sourceSelect = document.getElementById('source');
+    const otherContainer = document.getElementById('otherSourceContainer');
+    const otherInput = document.getElementById('otherSource');
+
+    sourceSelect.addEventListener('change', () => {
+      otherContainer.style.display = sourceSelect.value === 'Other' ? 'block' : 'none';
+      if (sourceSelect.value !== 'Other') {
+        otherInput.value = '';
+      }
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = this.name.value.trim();
+      const password = this.password.value.trim();
+      const source = this.source.value === 'Other' ? otherInput.value.trim() : this.source.value;
+      if (!source || !password) {
+        alert('Please fill in all fields.');
+        return;
+      }
+
+      const entry = { name, password, source };
+      const existing = JSON.parse(localStorage.getItem(key) || '[]');
+      existing.push(entry);
+      localStorage.setItem(key, JSON.stringify(existing));
+
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>
